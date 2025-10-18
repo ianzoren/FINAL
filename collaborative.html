@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Collaborative Mode — Features</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ede7f6, #e3f2fd);
+      font-family: 'Comic Sans MS', 'Poppins', sans-serif;
+      margin: 0;
+      color: #333;
+    }
+
+    header.sub-header {
+      background: #673ab7;
+      color: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      padding: 1rem 0;
+    }
+
+    header.sub-header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    a.back {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      font-size: 1.1rem;
+      transition: 0.3s;
+    }
+    a.back:hover { color: #d1c4e9; }
+
+    main.container {
+      max-width: 900px;
+      margin: 2rem auto;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      padding: 2rem;
+      animation: fadeIn 0.8s ease-in-out;
+      text-align: center;
+    }
+
+    h1, h2 { color: #4527a0; }
+
+    .feature-btn {
+      display: block;
+      width: 80%;
+      margin: 1rem auto;
+      background: #7e57c2;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      padding: 0.8rem;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .feature-btn:hover {
+      background: #9575cd;
+      transform: scale(1.05);
+    }
+
+    footer.site-footer {
+      text-align: center;
+      padding: 1rem 0;
+      color: #666;
+      font-size: 0.9rem;
+      background: #f3e5f5;
+      border-top: 1px solid #ddd;
+    }
+
+    /* Modal styling */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 20px;
+      padding: 1.5rem;
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      animation: popIn 0.4s ease;
+    }
+
+    .modal-content h3 {
+      color: #5e35b1;
+    }
+
+    .close-btn {
+      background: #ef5350;
+      color: white;
+      border: none;
+      border-radius: 15px;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      margin-top: 1rem;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .close-btn:hover { background: #e53935; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="sub-header">
+    <div class="container">
+      <a class="back" href="index.html">← Back</a>
+      <h1>Collaborative Mode</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Learning Together 🤝</h2>
+    <button class="feature-btn" id="groupBtn">👩‍🏫 Group Activities</button>
+    <button class="feature-btn" id="challengeBtn">⚡ Live Challenges</button>
+    <button class="feature-btn" id="progressBtn">📊 Shared Progress</button>
+
+    <h2>Building Social and Cognitive Skills 🧠</h2>
+    <p>
+      Collaboration helps learners communicate, cooperate, and empathize.
+      Every activity builds teamwork, leadership, and confidence!
+    </p>
+  </main>
+
+  <footer class="site-footer container">
+    <small>Collaborative Mode fosters teamwork, creativity, and peer learning.</small>
+  </footer>
+
+  <!-- Modals -->
+  <div class="modal" id="groupModal">
+    <div class="modal-content">
+      <h3>👩‍🏫 Group Activities</h3>
+      <p>Work together in pairs or teams to solve exciting problems. Sharing ideas makes learning fun!</p>
+      <button class="close-btn" onclick="closeModal('groupModal')">Close</button>
+    </div>
+  </div>
+
+  <div class="modal" id="challengeModal">
+    <div class="modal-content">
+      <h3>⚡ Live Challenges</h3>
+      <p>Join time-based challenges with your friends! Team up and compete in friendly quizzes and puzzles!</p>
+      <button class="close-btn" onclick="closeModal('challengeModal')">Close</button>
+    </div>
+  </div>
+
+  <div class="modal" id="progressModal">
+    <div class="modal-content">
+      <h3>📊 Shared Progress</h3>
+      <p>See how your group is doing! Every member’s effort helps your team reach the goal together!</p>
+      <button class="close-btn" onclick="closeModal('progressModal')">Close</button>
+    </div>
+  </div>
+
+  <script>
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    document.getElementById('groupBtn').onclick = () => openModal('groupModal');
+    document.getElementById('challengeBtn').onclick = () => openModal('challengeModal');
+    document.getElementById('progressBtn').onclick = () => openModal('progressModal');
+  </script>
+</body>
+</html>
